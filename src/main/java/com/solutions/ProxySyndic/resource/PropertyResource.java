@@ -1,8 +1,10 @@
 package com.solutions.ProxySyndic.resource;
 
+import com.solutions.ProxySyndic.repository.PropertyRepository;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import com.solutions.ProxySyndic.model.response.ProxySyndicResponse;
 import com.solutions.ProxySyndic.model.response.PropertyResponse;
+import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import com.solutions.ProxySyndic.model.exception.BaseException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,6 +34,7 @@ import java.util.Map;
 @Api(tags = "Property API", value = "Property API")
 @Transactional(rollbackFor = { Exception.class, BaseException.class})
 
+@Controller
 public class PropertyResource {
 
     public static final String BASE_URL = "/api/v1/property";
